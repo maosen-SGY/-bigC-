@@ -654,21 +654,21 @@ figure.traveler-planning-workflow{container:traveler-planning / inline-size;marg
   <span class="booking-service-key"><i aria-hidden="true">→</i> 红线 · 需求、报价与预订确认</span>
   <span class="booking-money-key"><i aria-hidden="true">→</i> 绿线 · 房款、用量费与佣金</span>
 </div>
-<p class="agent-fit-intro"><strong>模式一至三的可选酒店来自供应商 MCP。</strong> Agent 不控制酒店资源，没有本地酒店静态数据库，也不做酒店匹配。供应商维护酒店、房型和库存数据，并按需求匹配酒店；Agent 直接查询 MCP，再向旅客展示当次返回的可选酒店。</p>
+<p class="agent-fit-intro"><strong>模式一至三中，Agent 不持有酒店、景点等资源信息，全部经 MCP 从上游供应商获取。</strong> Agent 没有本地酒店或景点数据库，也不做资源匹配。上游供应商维护酒店、景点、房型与库存数据，并按需求完成匹配；Agent 直接查询供应商 MCP，再向旅客展示当次返回的可选酒店、景点与报价。</p>
 
 <article class="agent-model" id="agent-reseller">
   <h3>模式一 · Agent 转售赚差价</h3>
   <figure class="booking-diagram" role="img" aria-labelledby="booking-reseller-description">
     <div class="booking-node booking-user"><strong>旅客</strong><small>确认后付款</small></div>
-    <div class="booking-node booking-agent"><strong>通用 / 个人 Agent</strong><small>无本地酒店库 · 经 MCP 查店</small></div>
-    <div class="booking-node booking-supplier"><strong>酒店供应商</strong><small>维护酒店库与库存 · 匹配酒店</small></div>
+    <div class="booking-node booking-agent"><strong>通用 / 个人 Agent</strong><small>不持有酒店/景点信息 · 经 MCP 从上游获取</small></div>
+    <div class="booking-node booking-supplier"><strong>上游供应商</strong><small>持有酒店/景点与库存 · 负责匹配</small></div>
     <div class="booking-route booking-service booking-request-left booking-to-right"><span>提出酒店需求</span></div>
     <div class="booking-route booking-service booking-reply-left booking-to-left"><span>展示可选酒店与确认</span></div>
     <div class="booking-route booking-service booking-request-right booking-to-right"><span>经 MCP 查询、下单</span></div>
     <div class="booking-route booking-service booking-reply-right booking-to-left"><span>返回候选、报价与确认</span></div>
     <div class="booking-route booking-money booking-payment-left booking-to-right"><span>支付对客房款</span></div>
     <div class="booking-route booking-money booking-payment-right booking-to-right"><span>按供应商净价结算</span></div>
-    <figcaption id="booking-reseller-description">Agent 没有本地酒店静态库，通过 MCP 把旅客需求传给供应商，由供应商用自己的酒店库和库存匹配并返回可选酒店、房型、报价与条款。旅客选定后由 Agent 提交预订并转达确认，酒店履约。旅客向 Agent 支付房款，Agent 按供应商净价结算。</figcaption>
+    <figcaption id="booking-reseller-description">Agent 不持有酒店、景点等资源信息，通过 MCP 把旅客需求传给上游供应商，由供应商用自己的酒店、景点资源库和库存匹配并返回可选酒店、房型、报价与条款。旅客选定后由 Agent 提交预订并转达确认，酒店履约。旅客向 Agent 支付房款，Agent 按供应商净价结算。</figcaption>
   </figure>
   <p class="agent-model-note">Agent 的差价收益 = 对客价 − 供应商结算价。</p>
 </article>
@@ -677,8 +677,8 @@ figure.traveler-planning-workflow{container:traveler-planning / inline-size;marg
   <h3>模式二 · 个人账号直订，Agent 收用量费</h3>
   <figure class="booking-diagram booking-diagram--direct" role="img" aria-labelledby="booking-usage-description">
     <div class="booking-node booking-user"><strong>旅客</strong><small>用供应商账号下单</small></div>
-    <div class="booking-node booking-agent"><strong>通用 / 个人 Agent</strong><small>无本地酒店库 · 经 MCP 查店</small></div>
-    <div class="booking-node booking-supplier"><strong>酒店供应商</strong><small>维护酒店库与库存 · 匹配酒店</small></div>
+    <div class="booking-node booking-agent"><strong>通用 / 个人 Agent</strong><small>不持有酒店/景点信息 · 经 MCP 从上游获取</small></div>
+    <div class="booking-node booking-supplier"><strong>上游供应商</strong><small>持有酒店/景点与库存 · 负责匹配</small></div>
     <div class="booking-route booking-service booking-request-left booking-to-right"><span>提出需求并授权</span></div>
     <div class="booking-route booking-service booking-reply-left booking-to-left"><span>展示可选酒店</span></div>
     <div class="booking-route booking-service booking-request-right booking-to-right"><span>经 MCP 查询酒店</span></div>
@@ -686,7 +686,7 @@ figure.traveler-planning-workflow{container:traveler-planning / inline-size;marg
     <div class="booking-route booking-service booking-direct-confirmation booking-to-left"><span>供应商直接确认订单</span></div>
     <div class="booking-route booking-money booking-payment-left booking-to-right"><span>支付 Token 用量费</span></div>
     <div class="booking-route booking-money booking-direct-payment booking-to-right"><span>直接支付房款</span></div>
-    <figcaption id="booking-usage-description">Agent 没有本地酒店静态库，经旅客授权调用供应商 MCP，展示供应商匹配后返回的可选酒店和报价。旅客使用自己的供应商账号下单并直接支付房款，供应商向旅客确认，酒店履约。Agent 向旅客收取 Token 用量费。</figcaption>
+    <figcaption id="booking-usage-description">Agent 不持有酒店、景点等资源信息，经旅客授权调用上游供应商 MCP，展示供应商匹配后返回的可选酒店、景点和报价。旅客使用自己的供应商账号下单并直接支付房款，供应商向旅客确认，酒店履约。Agent 向旅客收取 Token 用量费。</figcaption>
   </figure>
 </article>
 
@@ -694,8 +694,8 @@ figure.traveler-planning-workflow{container:traveler-planning / inline-size;marg
   <h3 id="agent-direct-commission-title">模式三 · 个人账号直订，Agent 收佣金</h3>
   <figure class="booking-diagram booking-diagram--direct" role="img" aria-labelledby="booking-commission-description">
     <div class="booking-node booking-user"><strong>旅客</strong><small>用供应商账号下单</small></div>
-    <div class="booking-node booking-agent"><strong>通用 / 个人 Agent</strong><small>无本地酒店库 · 经 MCP 查店</small></div>
-    <div class="booking-node booking-supplier"><strong>酒店供应商</strong><small>维护酒店库与库存 · 匹配酒店</small></div>
+    <div class="booking-node booking-agent"><strong>通用 / 个人 Agent</strong><small>不持有酒店/景点信息 · 经 MCP 从上游获取</small></div>
+    <div class="booking-node booking-supplier"><strong>上游供应商</strong><small>持有酒店/景点与库存 · 负责匹配</small></div>
     <div class="booking-route booking-service booking-request-left booking-to-right"><span>提出需求并授权</span></div>
     <div class="booking-route booking-service booking-reply-left booking-to-left"><span>展示可选酒店</span></div>
     <div class="booking-route booking-service booking-request-right booking-to-right"><span>经 MCP 查询酒店</span></div>
@@ -703,7 +703,7 @@ figure.traveler-planning-workflow{container:traveler-planning / inline-size;marg
     <div class="booking-route booking-service booking-direct-confirmation booking-to-left"><span>供应商直接确认订单</span></div>
     <div class="booking-route booking-money booking-payment-right booking-to-left"><span>按归因订单付佣金</span></div>
     <div class="booking-route booking-money booking-direct-payment booking-to-right"><span>直接支付房款</span></div>
-    <figcaption id="booking-commission-description">Agent 没有本地酒店静态库，经旅客授权调用供应商 MCP，展示供应商匹配后返回的可选酒店和报价。旅客使用自己的供应商账号下单并直接支付房款，供应商向旅客确认，酒店履约。供应商按可归因成交向 Agent 支付佣金。</figcaption>
+    <figcaption id="booking-commission-description">Agent 不持有酒店、景点等资源信息，经旅客授权调用上游供应商 MCP，展示供应商匹配后返回的可选酒店、景点和报价。旅客使用自己的供应商账号下单并直接支付房款，供应商向旅客确认，酒店履约。供应商按可归因成交向 Agent 支付佣金。</figcaption>
   </figure>
 </article>
 
@@ -872,7 +872,7 @@ figure.traveler-planning-workflow{container:traveler-planning / inline-size;marg
 <h4>作为自营 Agent · 模式优先级</h4>
 <p class="agent-fit-path">旅客 <span aria-hidden="true">→</span> 三家公司各自运营的 Agent <span aria-hidden="true">→</span> 酒店或第三方供给</p>
 <dl class="agent-fit-data" aria-label="自营 Agent 在不同模式下掌握的数据">
-<div><dt>模式一、二、三 · 用户行为数据</dt><dd>Agent 可沉淀用户需求、搜索和点击等行为数据。酒店静态库、房型、库存与酒店匹配均在供应商一侧。Agent 通过 MCP 获取供应商当次返回的可选酒店与报价。</dd></div>
+<div><dt>模式一、二、三 · 用户行为数据</dt><dd>Agent 可沉淀用户需求、搜索和点击等行为数据，但不持有酒店、景点等资源信息；酒店、景点、房型、库存与资源匹配均在上游供应商一侧。Agent 通过 MCP 从上游供应商获取当次返回的可选酒店与报价。</dd></div>
 <div><dt>模式四 · 用户行为数据与资源端数据</dt><dd>Agent 有可直接使用的酒店、房型和文旅资源数据。先匹配并用标准酒店、房型标识对齐上游资源，再对同一产品并行询价，按相同条款比较含税总价，更容易找到已接入供应商中的最低可售价。</dd></div>
 </dl>
 <div class="agent-fit-table-wrap"><table class="agent-fit-table" aria-label="作为自营 Agent 的模式优先级"><thead><tr><th scope="col">平台</th><th scope="col"><strong>模式一</strong><span>Agent 收款转售</span></th><th scope="col"><strong>模式二</strong><span>供应商直订 · Agent 收 Token 费</span></th><th scope="col"><strong>模式三</strong><span>供应商直订 · Agent 收佣金</span></th><th scope="col"><strong>模式四</strong><span>行业 Agent 先匹配后询价</span></th></tr></thead><tbody><tr><th scope="row">道旅 Dida</th><td><span class="agent-fit-mobile-label" aria-hidden="true">Agent 收款转售</span><span class="agent-fit-badge agent-fit-medium">中等</span><p>可以依托获批供给商做转售，空间取决于合作方给到的净价与结算条件。</p></td><td><span class="agent-fit-mobile-label" aria-hidden="true">供应商直订 · Agent 收 Token 费</span><span class="agent-fit-badge agent-fit-low">不接受</span></td><td><span class="agent-fit-mobile-label" aria-hidden="true">供应商直订 · Agent 收佣金</span><span class="agent-fit-badge agent-fit-medium">中等</span><p>用户向上游付款，Agent 按归因订单取得佣金，收益取决于成交和佣金条件。</p></td><td><span class="agent-fit-mobile-label" aria-hidden="true">行业 Agent 先匹配后询价</span><span class="agent-fit-badge agent-fit-high">最优</span><p>先完成酒店与行程匹配，再向已接入的多家上游询价，选出本次可售最低价。</p></td></tr>
